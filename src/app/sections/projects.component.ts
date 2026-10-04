@@ -249,7 +249,7 @@ const COVERS = [
 })
 export class ProjectsComponent {
   protected readonly lead =
-    'Products I build and ship end to end — a live examination platform, event-driven backends, billing logic, API tooling, and learning platforms used in the open. Pick a card for the details.';
+    'Products I build and ship end to end — a live examination platform, a static publishing platform, event-driven backends, billing logic and API tooling. Pick a card for the details.';
 
   protected readonly filter = inject(SkillFilterService);
   private readonly gallery = viewChild<ElementRef<HTMLElement>>('gallery');

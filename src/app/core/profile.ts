@@ -307,36 +307,6 @@ export const PROJECTS: Project[] = [
     repo: "https://github.com/vivekkumarq/ParkingLotManagement",
     featured: false,
   },
-  {
-    name: "AlgoCircle",
-    blurb: "A written DSA course that runs entirely in the browser.",
-    detail:
-      "Twenty topics ordered so each one makes the next easier — from what an algorithm actually is, through hashing, recursion and trees, to graphs, segment trees and dynamic programming. Ships a roadmap, curated practice lists and an advanced course track. No account, no progress gamification and no backend: every topic is reachable from the sidebar at any time.",
-    tags: ["Angular", "TypeScript"],
-    repo: "https://github.com/vivekkumarq/algocircle",
-    live: "https://algocircle.duckdns.org",
-    featured: false,
-  },
-  {
-    name: "Linux BashBound",
-    blurb: "From first command to system mastery, with a practice layer.",
-    detail:
-      "A structured Linux and Unix course across sixteen levels — shell, filesystems, permissions, processes, networking, packaging, scripting, administration, storage, security, performance and internals. Adds a command explorer, an interview arena, daily challenges and a troubleshooting lab, plus an in-browser simulated terminal with a fake filesystem so commands can be practised without touching a real machine.",
-    tags: ["React", "TypeScript"],
-    repo: "https://github.com/vivekkumarq/linux-bashbound",
-    live: "https://vivekkumarq.github.io/linux-bashbound/",
-    featured: false,
-  },
-  {
-    name: "InterviewPrepBeforeMinutes",
-    blurb: "Last-minute interview prep across the backend stack.",
-    detail:
-      "1,200+ questions across 37 tech stacks, each with a beginner and an advanced track: Java core and the JVM, the Spring ecosystem, Kafka and GraphQL, microservices and system design, databases, Docker and Kubernetes, testing, frontend and algorithms. Adds per-topic cheatsheets, prepare-by-company filtering, instant global search, inline SVG diagrams for the concepts easier drawn than described, and browser-side progress tracking.",
-    tags: ["JavaScript", "HTML", "CSS"],
-    repo: "https://github.com/vivekkumarq/InterviewPrepBeforeMinutes",
-    live: "https://interviewprepbeforeminutes.duckdns.org",
-    featured: false,
-  },
 ];
 
 /**
