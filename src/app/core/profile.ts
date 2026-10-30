@@ -79,13 +79,6 @@ export const PROFILE = {
   githubHandle: "vivekkumarq",
   linkedin: "https://www.linkedin.com/in/vivekkumarq/",
   /**
-   * Relative on purpose — no leading slash, so it resolves against whatever
-   * <base href> the build injects. That keeps one spelling working at the
-   * custom domain root and at the old project-site subpath, which still
-   * serves until the redirect is retired.
-   */
-  resumePath: "resume/Vivek_Kumar_Resume.pdf",
-  /**
    * Canonical URL, used for <link rel="canonical">, Open Graph and
    * JSON-LD. No trailing slash. Update this when moving to a custom
    * domain, or search engines keep crediting the old address.

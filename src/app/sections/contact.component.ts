@@ -67,10 +67,6 @@ type Channel = {
                 <app-icon name="mail" cls="h-4 w-4" />
                 Send an email
               </a>
-              <a [href]="profile.resumePath" download class="u-btn u-btn-glass">
-                <app-icon name="download" cls="h-4 w-4" />
-                Download résumé
-              </a>
             </div>
           </div>
 

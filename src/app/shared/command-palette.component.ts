@@ -44,7 +44,7 @@ type Command = {
 
 /**
  * ⌘K / Ctrl+K command palette — jump to any section, open a project, copy
- * the email address, grab the résumé, or change theme and typography
+ * the email address, or change theme and typography
  * without leaving the keyboard.
  *
  * Built on the native <dialog>: showModal() supplies the top layer, the
@@ -200,15 +200,6 @@ export class CommandPaletteComponent {
       run: () => this.openUrl(PROFILE.emailUrl),
     },
     {
-      id: 'resume',
-      group: 'Actions',
-      label: 'Download résumé',
-      hint: 'PDF',
-      keywords: 'resume cv',
-      icon: 'download',
-      run: () => this.download(),
-    },
-    {
       id: 'github',
       group: 'Actions',
       label: 'GitHub profile',
@@ -355,13 +346,6 @@ export class CommandPaletteComponent {
 
   private openUrl(url: string): void {
     window.open(url, '_blank', 'noopener,noreferrer');
-  }
-
-  private download(): void {
-    const a = document.createElement('a');
-    a.href = PROFILE.resumePath;
-    a.download = '';
-    a.click();
   }
 
   private copyEmail(): string {

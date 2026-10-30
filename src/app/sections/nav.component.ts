@@ -16,7 +16,7 @@ import { PaletteService } from '../shared/command-palette.component';
 
 /**
  * Sticky header: monogram, anchor nav with scroll-spy, typography and theme
- * menus, resume link, a reading-progress rail, and a mobile sheet.
+ * menus, a reading-progress rail, and a mobile sheet.
  *
  * Scroll-spy, progress, and the scrolled-state border are wired in
  * `afterNextRender`, which only runs in the browser — the prerendered HTML
@@ -105,16 +105,6 @@ import { PaletteService } from '../shared/command-palette.component';
             <kbd class="u-kbd">{{ shortcut() }}</kbd>
           </button>
 
-          <!-- Hidden between md and lg, where the inline links need the room. -->
-          <a
-            [href]="resumePath"
-            download
-            class="hidden min-h-11 items-center gap-2 rounded-full border border-line px-4 text-[0.8rem] font-semibold text-ink-dim transition-colors hover:border-accent hover:text-accent sm:inline-flex md:hidden md:min-h-9 lg:inline-flex"
-          >
-            <app-icon name="download" cls="h-3.5 w-3.5" />
-            Résumé
-          </a>
-
           <app-font-menu />
 
           <app-theme-menu />
@@ -166,17 +156,6 @@ import { PaletteService } from '../shared/command-palette.component';
                 </a>
               </li>
             }
-            <li>
-              <a
-                [href]="resumePath"
-                download
-                (click)="menuOpen.set(false)"
-                class="flex items-center gap-2 py-3 text-sm text-ink-dim transition-colors hover:text-accent"
-              >
-                <app-icon name="download" cls="h-4 w-4" />
-                Download résumé
-              </a>
-            </li>
           </ul>
         </div>
       }
@@ -194,7 +173,6 @@ export class NavComponent {
   protected readonly name = PROFILE.name;
   /** True while the header still sits over the dark hero. */
   protected readonly onHero = signal(true);
-  protected readonly resumePath = PROFILE.resumePath;
 
   protected readonly menuOpen = signal(false);
   protected readonly scrolled = signal(false);

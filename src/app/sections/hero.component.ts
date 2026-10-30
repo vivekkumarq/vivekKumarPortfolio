@@ -158,10 +158,6 @@ const IST_OFFSET_MIN = 330;
                 <app-icon name="mail" cls="h-4 w-4" />
                 Get in touch
               </a>
-              <a [href]="profile.resumePath" download class="u-btn u-btn-glass">
-                <app-icon name="download" cls="h-4 w-4" />
-                Résumé
-              </a>
               <a
                 [href]="profile.github"
                 target="_blank"

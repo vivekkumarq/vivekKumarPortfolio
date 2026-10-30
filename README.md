@@ -74,7 +74,6 @@ library. Icons are inline SVG, the scroll reveal is one directive over
 - Light and dark themes, remembered in `localStorage` and applied before first paint, so
   there's no flash of the wrong theme
 - Scroll-triggered reveals that fully disable under `prefers-reduced-motion`
-- Résumé served as a direct PDF download
 - SEO generated at build time from the content file and baked into the HTML: title,
   description, Open Graph, Twitter card, canonical URL, and schema.org `Person` JSON-LD
 - Accessibility: semantic heading order, skip link, visible focus rings, `aria-expanded`
@@ -88,9 +87,7 @@ library. Icons are inline SVG, the scroll reveal is one directive over
 .
 ├── .github/workflows/deploy.yml    build + deploy to GitHub Pages
 ├── public/
-│   ├── favicon.svg
-│   └── resume/
-│       └── Vivek_Kumar_Resume.pdf  ← the downloadable résumé
+│   └── favicon.svg
 └── src/
     ├── index.html                  fonts, theme bootstrap, no-JS fallback
     ├── styles.css                  design tokens (light + dark), shared utilities
@@ -167,9 +164,8 @@ Pages reads that file on each deploy. Never point a `www.` name at it — DuckDN
 every wildcard, but GitHub holds no certificate for `www.<name>.duckdns.org`, so HTTPS
 fails outright there.
 
-> **Paths in the code have no leading slash.** `resumePath` is `resume/…`, not
-> `/resume/…`, so one spelling works at the domain root and under a subpath alike. If you
-> add any new asset link, keep it relative.
+> **Paths in the code have no leading slash**, so one spelling works at the domain root and
+> under a subpath alike. If you add any new asset link, keep it relative.
 
 ---
 
@@ -178,28 +174,7 @@ fails outright there.
 Almost everything is a one-file edit. Below are the common tasks, then the publish step
 that applies to all of them.
 
-## 1. Update the résumé PDF
-
-The most frequent change. The file lives at `public/resume/Vivek_Kumar_Resume.pdf`.
-
-**Keeping the same filename** — just overwrite it. Nothing else to change:
-
-```bash
-cp /path/to/new-resume.pdf public/resume/Vivek_Kumar_Resume.pdf
-```
-
-**Using a different filename** — add the file, then update the pointer in
-`src/app/core/profile.ts`:
-
-```ts
-resumePath: "resume/Vivek_Kumar_Resume_2027.pdf",   // no leading slash
-```
-
-> Visitors who opened the site before may get the old PDF from their browser cache. Adding
-> the year to the filename sidesteps that entirely, which is why the rename path is worth
-> the extra step.
-
-## 2. Add or edit a job
+## 1. Add or edit a job
 
 Open `src/app/core/profile.ts` and find the `EXPERIENCE` array. Add a new object at the
 **top** — the page renders them in array order, newest first:
@@ -228,7 +203,7 @@ Set `current: false` on the previous role when you move on.
 
 The timeline renders any number of roles — no component changes needed.
 
-## 3. Fill in an impact metric
+## 2. Fill in an impact metric
 
 Each bullet has an optional `metric` that renders as a highlighted stat chip beside it:
 
@@ -245,7 +220,7 @@ metrics can be added one at a time as you confirm real figures.
 > Only put numbers here you can defend in an interview. Several bullets currently sit at
 > `null` for exactly that reason.
 
-## 4. Add a project
+## 3. Add a project
 
 Find the `PROJECTS` array in `src/app/core/profile.ts`:
 
@@ -263,7 +238,7 @@ Find the `PROJECTS` array in `src/app/core/profile.ts`:
 Featured projects render as large cards, the rest as compact rows. Keep three or four
 featured — more and the section stops having a focal point.
 
-## 5. Update skills
+## 4. Update skills
 
 Two arrays in `src/app/core/profile.ts`, both in the same file:
 
@@ -280,7 +255,7 @@ export const SKILL_TICKER: string[] = ["Java", "Spring Boot", "Kafka"];
 Add a whole new group by appending another `{ group, items }` object. The grid reflows on
 its own.
 
-## 6. Update education, awards, or contact details
+## 5. Update education, awards, or contact details
 
 Same file. `EDUCATION`, `AWARDS`, and the `PROFILE` object at the top hold these.
 
@@ -291,7 +266,7 @@ punctuation appears:
 { title: "Award Name", org: "Organisation", year: "2027", note: "What it was for." },
 ```
 
-## 7. Change the wording of the intro or About section
+## 6. Change the wording of the intro or About section
 
 `PROFILE.subtitle` and the `ABOUT.paragraphs` array. Paragraphs support `**bold**`:
 
@@ -308,7 +283,7 @@ export const ABOUT = {
 
 Keep `ABOUT.stats` to four entries — the grid is 2×2.
 
-## 8. Change the colours or fonts
+## 7. Change the colours or fonts
 
 All in `src/styles.css`. The tokens are defined twice — once for dark under `:root`, once
 for light under `[data-theme="light"]`. **Change both**, or one theme breaks:
@@ -334,7 +309,7 @@ For the display typeface, three things move together:
 600-weight sans need different tracking, which is why weight and tracking are tokens
 rather than hardcoded.
 
-## 9. Add a brand-new section
+## 8. Add a brand-new section
 
 This is the only change that touches more than one file:
 
@@ -347,7 +322,7 @@ This is the only change that touches more than one file:
 4. Add `{ href: '#yoursection', label: 'Your Section' }` to `NAV_LINKS` in `profile.ts` so
    it appears in the nav and scroll-spy picks it up.
 
-## 10. Publishing your change
+## 9. Publishing your change
 
 Same for every task above. Check it locally first:
 
@@ -369,7 +344,7 @@ git add -A
 ```
 
 ```bash
-git commit -m "Update résumé to the December 2027 version"
+git commit -m "Add the December 2027 project"
 ```
 
 ```bash
@@ -383,7 +358,7 @@ site updates in about 40 seconds.
 > If the site looks unchanged afterwards, it's almost always your own browser cache.
 > Hard-refresh with **Ctrl+Shift+R** (or **Cmd+Shift+R**).
 
-## 11. Moving to a custom domain
+## 10. Moving to a custom domain
 
 When you buy a domain:
 
@@ -410,7 +385,7 @@ When you buy a domain:
 | --- | --- | --- |
 | Site shows an old version | Browser cache on `index.html` | Hard-refresh (Ctrl+Shift+R) |
 | Styles or scripts 404 after a move | `BASE_HREF` doesn't match the URL | Update the repo variable, re-run the workflow |
-| Résumé link 404s | Path written with a leading slash | Use `resume/…`, not `/resume/…` |
+| Asset link 404s | Path written with a leading slash | Use a relative path, not `/…` |
 | Build fails on unused import | `noUnusedLocals` is on | Remove the unused import |
 | Build fails in CI but works locally | Local build was incremental | `rm -rf dist .angular && npm run build` |
 | Page renders blank | JS blocked and `<noscript>` block removed | Restore it in `src/index.html` |
