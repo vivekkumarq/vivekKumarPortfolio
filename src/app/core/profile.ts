@@ -255,16 +255,6 @@ export const PROJECTS: Project[] = [
     featured: true,
   },
   {
-    name: "CatalystRead",
-    blurb: "Markdown-driven technical publishing, fully static.",
-    detail:
-      "Static publishing platform serving 220+ technical articles across 30+ topics: a build-time Markdown pipeline with syntax highlighting and related-article scoring, 500+ prerendered routes at ~120 kB initial transfer, instant search, dark mode, and RSS and sitemap auto-generated through GitHub Actions.",
-    tags: ["Angular", "TypeScript", "Tailwind CSS", "GitHub Actions"],
-    repo: "https://github.com/vivekkumarq/CatalystRead",
-    live: "https://vivekkumarq.github.io/CatalystRead",
-    featured: true,
-  },
-  {
     name: "Event-Driven Order Platform",
     blurb: "A choreographed saga across microservices, over Kafka only.",
     detail:
@@ -299,6 +289,16 @@ export const PROJECTS: Project[] = [
     tags: ["Java", "Spring Boot", "jOOQ", "Flyway", "PostgreSQL"],
     repo: "https://github.com/vivekkumarq/ParkingLotManagement",
     featured: false,
+  },
+  {
+    name: "CatalystRead",
+    blurb: "Markdown-driven technical publishing, fully static.",
+    detail:
+      "Static publishing platform serving 220+ technical articles across 30+ topics: a build-time Markdown pipeline with syntax highlighting and related-article scoring, 500+ prerendered routes at ~120 kB initial transfer, instant search, dark mode, and RSS and sitemap auto-generated through GitHub Actions.",
+    tags: ["Angular", "TypeScript", "Tailwind CSS", "GitHub Actions"],
+    repo: "https://github.com/vivekkumarq/CatalystRead",
+    live: "https://catalystread.duckdns.org",
+    featured: true,
   },
 ];
 
