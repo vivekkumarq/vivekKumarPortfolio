@@ -108,16 +108,9 @@ export const SEO = {
 export const ABOUT = {
   /** Paragraphs of the About section. Plain strings; **bold** is supported. */
   paragraphs: [
-    "I'm a backend engineer who likes the unglamorous half of software — the part where a service has to stay up, stay fast, and stay understandable a year after it shipped.",
-    `For the past ${experienceYearsWord()} years at **Netcracker Technology** I've built microservices that run inside enterprise telecom platforms: GraphQL and REST APIs, Kafka-driven event pipelines, and Spring Boot services deployed on Kubernetes. Most of that work sits behind dashboards used by business teams at carriers like **Etisalat**, where a slow query or a dropped event is somebody's workday.`,
-    "I care about clean architecture, low-level design, and code that a reviewer can follow without a meeting. Outside of work I ship products end to end — most recently **MathStrokes**, a live online examination platform for JEE students, alongside the order, billing and API platforms below — mostly to keep pushing on system design.",
-  ],
-  /** Small stat chips. Keep to 3–4; every number here must be defensible. */
-  stats: [
-    { value: experienceLabel(), label: "Years Experience" },
-    { value: "5+", label: "Business Modules Shipped" },
-    { value: "8.5", label: "CGPA / 10" },
-    { value: "1", label: "Spotlight Award" },
+    "I'm a backend engineer. Most of my work happens out of sight: services that have to stay up, stay fast, and still make sense to whoever opens the code a year later.",
+    "Since September 2022 I've been at **Netcracker Technology**, building microservices for telecom platforms: GraphQL and REST APIs, Kafka event pipelines, and Spring Boot services on Kubernetes. Much of it sits behind dashboards that business teams at carriers like **Etisalat** use all day, so a slow query or a dropped event is somebody's bad afternoon.",
+    "Outside work I build things end to end to keep practising system design. The one I'm proudest of is **MathStrokes**, a timed exam platform for JEE maths. The order, billing and API projects below came out of the same habit.",
   ],
 } as const;
 
@@ -157,11 +150,11 @@ export const EXPERIENCE: Role[] = [
     companyUrl: "https://www.netcracker.com/",
     title: "Software Engineer",
     employment: "Full time",
-    period: "Sep 2022 — Present",
+    period: "Sep 2022 – present",
     current: true,
     location: "Bengaluru, India",
     summary:
-      "Backend microservices for enterprise telecom BSS/OSS platforms — API design, event-driven data flow, and production ownership. Joined as a Junior Software Engineer in September 2022 and promoted to Software Engineer in March 2025.",
+      "Backend microservices for enterprise telecom BSS/OSS platforms: API design, event-driven data flow, and production ownership. Joined as a Junior Software Engineer in September 2022 and promoted to Software Engineer in March 2025.",
     quick: [
       "Design and ship backend microservices in **Java, Spring Boot, GraphQL and PostgreSQL** for enterprise telecom platforms, serving carriers like Etisalat.",
       "Own REST APIs across **5+ business modules**, Kafka event-driven pipelines, and Docker/Kubernetes deployments with GitLab and Jenkins CI/CD.",
@@ -188,7 +181,7 @@ export const EXPERIENCE: Role[] = [
         metric: null,
       },
       {
-        text: "Key contributor on the **Customer Sales & Representative Dashboard (CSRD)** platform — building backend services and designing CIP (Cloud Integration Platform) chains for structured customer-onboarding workflows.",
+        text: "Key contributor on the **Customer Sales & Representative Dashboard (CSRD)** platform, building backend services and designing CIP (Cloud Integration Platform) chains for structured customer-onboarding workflows.",
         metric: null,
       },
       {
@@ -208,7 +201,7 @@ export const EXPERIENCE: Role[] = [
         metric: null,
       },
       {
-        text: "Applied clean architecture, design patterns and systematic refactoring to modernise legacy modules — working closely with QA, DevOps and Product to ship production-ready releases.",
+        text: "Applied clean architecture, design patterns and systematic refactoring to modernise legacy modules, working closely with QA, DevOps and Product to ship production-ready releases.",
         metric: null,
       },
     ],
@@ -276,7 +269,7 @@ export const PROJECTS: Project[] = [
     name: "API Orchestrator Platform",
     blurb: "A self-hosted, Postman-style API execution platform.",
     detail:
-      "Collections and environments with variable substitution, request chaining via JSONPath extraction, seven assertion types, automatic retries with exponential backoff, an SSRF-safe outbound policy, execution history with replay, and Postman v2.1 import/export — Spring WebClient backend, React 19 front end.",
+      "Collections and environments with variable substitution, request chaining via JSONPath extraction, seven assertion types, automatic retries with exponential backoff, an SSRF-safe outbound policy, execution history with replay, and Postman v2.1 import/export. Spring WebClient backend, React 19 front end.",
     tags: ["Java", "Spring Boot", "React", "PostgreSQL", "REST"],
     repo: "https://github.com/vivekkumarq/api-orchestrator-platform",
     featured: false,
@@ -407,7 +400,7 @@ export const OPEN_SOURCE: OpenSourceProject[] = [
         status: "merged",
         detail:
           "Generated C# clients raised an argument-validation error when they met malformed JSON, so the JSON path System.Text.Json attaches to a parse failure was lost and the error slipped past callers catching JsonException. Both throw sites now raise JsonException, and the sample projects were regenerated to match.",
-        diff: "+5,892 across 1,689 files — nearly all regenerated samples",
+        diff: "+5,892 across 1,689 files, nearly all regenerated samples",
         meta: "Closes #24345",
       },
       {
@@ -417,7 +410,7 @@ export const OPEN_SOURCE: OpenSourceProject[] = [
         url: "https://github.com/OpenAPITools/openapi-generator/pull/24819",
         status: "merged",
         detail:
-          "Every client example the rust-server generator produced panicked on startup: clap stored the port argument as a String, while the code building the base URL read it back as a u16. The argument now carries a u16 value parser, so the examples run — and a non-numeric port is rejected at parse time with a clear message instead of a crash.",
+          "Every client example the rust-server generator produced panicked on startup: clap stored the port argument as a String, while the code building the base URL read it back as a u16. The argument now carries a u16 value parser, so the examples run, and a non-numeric port is rejected at parse time with a clear message instead of a crash.",
         diff: "+9 across 9 files",
         meta: "Closes #24515",
       },
@@ -428,7 +421,7 @@ export const OPEN_SOURCE: OpenSourceProject[] = [
         url: "https://github.com/OpenAPITools/openapi-generator/pull/24810",
         status: "merged",
         detail:
-          "The Kotlin jaxrs-spec generator emitted API interfaces carrying only JAX-RS annotations, so operations documented in the spec arrived undocumented in the generated code — while the equivalent Java generator had always produced Javadoc. The template now builds a KDoc block from the operation summary and notes, with @param for documented parameters and @return for the responses.",
+          "The Kotlin jaxrs-spec generator emitted API interfaces carrying only JAX-RS annotations, so operations documented in the spec arrived undocumented in the generated code, while the equivalent Java generator had always produced Javadoc. The template now builds a KDoc block from the operation summary and notes, with @param for documented parameters and @return for the responses.",
         diff: "+181 across 6 files",
         meta: "Closes #24794 · ships in 7.26.0",
       },
@@ -438,7 +431,7 @@ export const OPEN_SOURCE: OpenSourceProject[] = [
     project: "quarkus",
     owner: "quarkusio",
     description:
-      "Supersonic Subatomic Java — a Kubernetes-native framework built for fast boot and low memory.",
+      "Supersonic Subatomic Java: a Kubernetes-native framework built for fast boot and low memory.",
     repoUrl: "https://github.com/quarkusio/quarkus",
     stars: "15.9k",
     tags: ["Java", "JSON-B", "Yasson"],
@@ -450,7 +443,7 @@ export const OPEN_SOURCE: OpenSourceProject[] = [
         url: "https://github.com/quarkusio/quarkus/issues/56091",
         status: "resolved",
         detail:
-          "Reproduced a JSON-B record-deserialization failure reported against Quarkus using plain Yasson with no framework involved, then isolated it across runtime JDKs with identical class files: Parameter#getParameterizedType() returns the raw type for a record's canonical constructor parameters on JDK 22, but not on 21 or 25. The diagnosis — a JDK regression, not a Quarkus bug — closed the issue.",
+          "Reproduced a JSON-B record-deserialization failure reported against Quarkus using plain Yasson with no framework involved, then isolated it across runtime JDKs with identical class files: Parameter#getParameterizedType() returns the raw type for a record's canonical constructor parameters on JDK 22, but not on 21 or 25. The diagnosis, a JDK regression rather than a Quarkus bug, closed the issue.",
         diff: null,
         meta: "Diagnosis confirmed by the reporter · issue closed",
       },
@@ -545,55 +538,9 @@ export const SKILLS: SkillGroup[] = [
   },
 ];
 
-/** Flat ticker list for the marquee strip. */
-export const SKILL_TICKER: string[] = [
-  "Java",
-  "Spring Boot",
-  "Quarkus",
-  "Kafka",
-  "GraphQL",
-  "REST",
-  "PostgreSQL",
-  "Kubernetes",
-  "Docker",
-  "Angular",
-  "React",
-  "TypeScript",
-  "Tailwind CSS",
-  "Hibernate",
-  "jOOQ",
-  "Keycloak",
-  "Jenkins",
-  "GitLab CI/CD",
-  "GitHub Actions",
-  "Flyway",
-  "JUnit",
-  "Mockito",
-  "Prometheus",
-  "Microservices",
-  "System Design",
-];
 
 /* ──────────────── COMPETENCIES ──────────────── */
 
-export const COMPETENCIES: string[] = [
-  "Backend Development",
-  "Microservices Architecture",
-  "API Design (REST & GraphQL)",
-  "Event-Driven Architecture",
-  "System Design & LLD",
-  "Database Design",
-  "Multi-Tenant SaaS",
-  "Authentication & RBAC",
-  "CI/CD Automation",
-  "Containerization",
-  "Cloud-Native Development",
-  "Agile / Scrum",
-  "Code Review",
-  "Unit Testing",
-  "Performance Optimization",
-  "Production Support",
-];
 
 /* ──────────────── EDUCATION & AWARDS ──────────────── */
 
@@ -601,7 +548,7 @@ export const EDUCATION = [
   {
     degree: "B.E., Computer Science Engineering",
     school: "SJB Institute of Technology, Bengaluru",
-    period: "Aug 2018 — Aug 2022",
+    period: "Aug 2018 – Aug 2022",
     note: "First Class with Distinction · CGPA 8.5 / 10",
   },
 ] as const;

@@ -38,7 +38,7 @@ export const FONT_OPTIONS: ReadonlyArray<{
   {
     id: 'sans',
     label: 'Modern Sans',
-    family: 'Inter + Space Grotesk',
+    family: 'Inter + Fraunces',
     stack: '"Inter", ui-sans-serif, system-ui, sans-serif',
   },
   {

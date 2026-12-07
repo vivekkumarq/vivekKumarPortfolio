@@ -10,7 +10,7 @@
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-display: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --font-num: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -68,8 +68,8 @@
 
   /* Display face settings — see .u-display. Change these together when
      swapping the family, and update the font link in index.html. */
-  --display-weight: 800;
-  --display-track: -0.04em;
+  --display-weight: 420;
+  --display-track: -0.015em;
 
   color-scheme: dark;
 }
@@ -292,31 +292,6 @@ body {
    Utilities shared across components
    ───────────────────────────────────────────────────────────── */
 
-.u-dots {
-  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
-  background-size: 22px 22px;
-}
-
-.u-shell {
-  width: 100%;
-  max-width: 76rem;
-  margin-inline: auto;
-  padding-inline: 1.25rem;
-}
-@media (min-width: 768px) {
-  .u-shell {
-    padding-inline: 2rem;
-  }
-}
-
-.u-eyebrow {
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--c-accent);
-}
-
 /* Numerals in stats, clocks and counters. */
 .u-num {
   font-family: var(--font-num);
@@ -333,71 +308,6 @@ body {
   font-weight: var(--display-weight);
   letter-spacing: var(--display-track);
   line-height: 1.08;
-}
-
-.u-card {
-  position: relative;
-  background: var(--c-surface);
-  border: 1px solid var(--c-line);
-  border-radius: 1.125rem;
-  box-shadow: var(--shadow);
-  transition:
-    border-color 0.3s ease,
-    background-color 0.3s ease,
-    box-shadow 0.3s ease,
-    transform 0.3s ease;
-}
-
-/* Pointer spotlight on cards. app.ts writes --cx/--cy (card-relative) as the
-   pointer moves; ::before is a 1px ring masked to the border so the edge
-   nearest the cursor lights up, ::after a faint wash inside. Neither takes
-   pointer events, and both stay invisible until hover. */
-.u-card::before,
-.u-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.35s ease;
-}
-.u-card::before {
-  padding: 1px;
-  background: radial-gradient(
-    300px circle at var(--cx, -100%) var(--cy, -100%),
-    var(--c-accent),
-    transparent 65%
-  );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-}
-.u-card::after {
-  background: radial-gradient(
-    380px circle at var(--cx, -100%) var(--cy, -100%),
-    color-mix(in srgb, var(--c-accent) 8%, transparent),
-    transparent 60%
-  );
-}
-.u-card:hover::before,
-.u-card:hover::after {
-  opacity: 1;
-}
-
-/* Page-wide ambient light behind the content, following the pointer. */
-.u-spotlight {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(
-    640px circle at var(--mx, -100vw) var(--my, -100vh),
-    color-mix(in srgb, var(--c-accent) 7%, transparent),
-    transparent 75%
-  );
 }
 
 /* Keyboard key cap, used by the command menu and its hints. */
@@ -461,47 +371,6 @@ html:has(.u-palette[open]) {
   transition: none !important;
 }
 
-/* Hover lift for cards that are themselves links. The shadow is mixed from
-   the live accent token, so it re-tints with the theme instead of staying
-   one hard-coded colour. */
-.u-lift:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-lift);
-}
-
-/* Display text that fades from the accent into the ink colour. Applied to the
-   hero name; `background-clip: text` needs a transparent fill to show through. */
-.u-gradient-text {
-  background-image: linear-gradient(
-    115deg,
-    var(--c-accent) 0%,
-    var(--c-ink) 55%,
-    var(--c-ink) 100%
-  );
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-}
-
-.u-link-underline {
-  background-image: linear-gradient(var(--c-accent), var(--c-accent));
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  background-size: 0% 1px;
-  transition: background-size 0.35s ease;
-}
-.u-link-underline:hover {
-  background-size: 100% 1px;
-}
-
-.u-glow {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(90px);
-  background: var(--glow);
-  pointer-events: none;
-}
-
 /* Scroll-reveal, driven by the appReveal directive */
 .u-reveal {
   opacity: 0;
@@ -527,152 +396,11 @@ html:has(.u-palette[open]) {
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Load-time entrance for what is on screen at first paint (header, hero).
-   Pure CSS, so it plays from the prerendered HTML without waiting for
-   JavaScript. Each element sets its own start with --d. Keyframes give only
-   the starting state; the end is the element's normal style. */
-@keyframes u-enter {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-    filter: blur(6px);
-  }
-}
-@keyframes u-enter-card {
-  from {
-    opacity: 0;
-    transform: translateY(28px) scale(0.97);
-    filter: blur(10px);
-  }
-}
-@keyframes u-enter-down {
-  from {
-    opacity: 0;
-    transform: translateY(-100%);
-  }
-}
-/* A line of display type rising out from behind its own baseline. The
-   negative end insets leave room for ascenders, descenders and italics. */
-@keyframes u-mask {
-  from {
-    clip-path: inset(0 0 100% 0);
-    transform: translateY(0.45em);
-  }
-  to {
-    clip-path: inset(-0.2em -0.1em -0.3em -0.1em);
-    transform: none;
-  }
-}
-@keyframes u-draw {
-  from {
-    transform: scaleX(0);
-  }
-}
-
 .u-enter {
   animation: u-enter 0.8s var(--ease-expo) var(--d, 0ms) both;
 }
-.u-enter-card {
-  animation-name: u-enter-card;
-  animation-duration: 1.1s;
-}
-.u-enter-down {
-  animation: u-enter-down 0.7s var(--ease-expo) both;
-}
-.u-mask {
-  animation: u-mask 1.1s var(--ease-expo) var(--d, 0ms) both;
-}
-.u-draw {
-  transform-origin: left;
-  animation: u-draw 0.9s var(--ease-expo) var(--d, 0ms) both;
-}
-
-/* Section headings: the same rise, triggered on scroll by appReveal. The
-   h2 only fades; its inner span travels and is clipped (see SectionComponent
-   for why the clip cannot live on the observed element). */
-.u-rise.u-reveal {
-  transform: none;
-}
-.u-rise.u-reveal > span {
-  display: block;
-  clip-path: inset(0 0 100% 0);
-  transform: translateY(0.5em);
-  transition:
-    transform 1s var(--ease-expo),
-    clip-path 1s var(--ease-expo);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-.u-rise.u-reveal.is-in > span {
-  clip-path: inset(-0.2em -0.1em -0.35em -0.1em);
-  transform: none;
-}
-
-/* The short rule in each section eyebrow draws itself in after the row appears. */
-.u-reveal .u-draw-rule {
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.9s var(--ease-expo) calc(var(--reveal-delay, 0ms) + 150ms);
-}
-.u-reveal.is-in .u-draw-rule {
-  transform: none;
-}
-
-/* Header highlight gliding between links. */
-.u-nav-pill {
-  transition:
-    transform 0.45s var(--ease-expo),
-    width 0.45s var(--ease-expo),
-    opacity 0.25s ease;
-}
-
-/* Primary buttons: a light sweep on hover, a glow in the accent, and a
-   slight give when pressed. */
-.u-shine {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-.u-shine::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    110deg,
-    transparent 35%,
-    rgba(255, 255, 255, 0.45) 50%,
-    transparent 65%
-  );
-  transform: translateX(-110%);
-  transition: transform 0.75s var(--ease-expo);
-  pointer-events: none;
-}
-.u-shine:hover::after {
-  transform: translateX(110%);
-}
-.u-press {
-  transition:
-    transform 0.2s var(--ease-out),
-    box-shadow 0.3s ease;
-}
-.u-press:hover {
-  box-shadow: 0 10px 26px -12px color-mix(in srgb, var(--c-accent) 75%, transparent);
-}
-.u-press:active {
-  transform: scale(0.97);
-}
-
-/* Scroll cue under the hero. */
-@keyframes u-bob {
-  50% {
-    transform: translateY(5px);
-  }
-}
-.u-bob {
-  animation: u-bob 2.2s ease-in-out infinite;
-}
-
-/* Animated collapse — the 0fr→1fr grid-row trick, used by the experience
-   timeline's Quick view / Deep dive switch. Content height is unknown, so
+/* Animated collapse: the 0fr→1fr grid-row trick, used by the experience
+   section's short / full switch. Content height is unknown, so
    max-height hacks would either clip or ease unevenly; grid tracks don't. */
 .u-collapse {
   display: grid;
@@ -685,38 +413,6 @@ html:has(.u-palette[open]) {
 .u-collapse > * {
   min-height: 0;
   overflow: hidden;
-}
-
-/* Skills ticker */
-@keyframes u-marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-.u-marquee {
-  animation: u-marquee 42s linear infinite;
-}
-.u-marquee-host:hover .u-marquee {
-  animation-play-state: paused;
-}
-
-/* Live indicator */
-@keyframes u-pulse-ring {
-  0% {
-    transform: scale(0.85);
-    opacity: 0.7;
-  }
-  70%,
-  100% {
-    transform: scale(2.1);
-    opacity: 0;
-  }
-}
-.u-pulse-ring {
-  animation: u-pulse-ring 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -738,13 +434,6 @@ html:has(.u-palette[open]) {
     opacity: 1;
     transform: none;
   }
-  .u-rise.u-reveal > span {
-    clip-path: none;
-    transform: none;
-  }
-  .u-reveal .u-draw-rule {
-    transform: none;
-  }
 }
 
 
@@ -753,16 +442,10 @@ html:has(.u-palette[open]) {
    tone chips, buttons, the gallery and chart primitives.
    ───────────────────────────────────────────────────────────── */
 
-@property --ang {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-
 /* In the components layer, so Tailwind utilities on the same element
    (sizes, padding, white-space) override these defaults as intended. */
 @layer components {
-/* The hero is always dark, whatever the theme: it is a stage, not a page. */
+/* The hero is always dark, whatever the theme: the animations are drawn for it. */
 .u-hero {
   position: relative;
   isolation: isolate;
@@ -776,295 +459,8 @@ html:has(.u-palette[open]) {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(55% 55% at 88% 10%, rgb(168 85 247 / 0.32), transparent 70%),
-    radial-gradient(45% 55% at 2% 98%, rgb(20 184 166 / 0.3), transparent 70%),
-    radial-gradient(40% 40% at 55% 45%, color-mix(in srgb, var(--c-accent) 14%, transparent), transparent 70%),
-    linear-gradient(90deg, rgb(6 9 18 / 0.55) 0%, rgb(6 9 18 / 0.18) 50%, transparent 78%),
-    linear-gradient(0deg, rgb(6 9 18 / 0.95) 0%, transparent 32%);
-}
-.u-hero-grid {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image:
-    linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px);
-  background-size: 56px 56px;
-  -webkit-mask-image: radial-gradient(80% 70% at 50% 40%, #000, transparent);
-  mask-image: radial-gradient(80% 70% at 50% 40%, #000, transparent);
-}
-
-/* Frosted panels and controls on the hero. */
-.u-glass {
-  background: rgb(255 255 255 / 0.07);
-  border: 1px solid rgb(255 255 255 / 0.16);
-  backdrop-filter: blur(14px) saturate(150%);
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
-}
-
-/* Multicolour type that drifts slowly through its own gradient. */
-.u-grad {
-  background-image: linear-gradient(90deg, #5eead4, #a78bfa, #f472b6, #fbbf24, #5eead4);
-  background-size: 250% 100%;
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  animation: u-grad-shift 8s ease-in-out infinite alternate;
-}
-@keyframes u-grad-shift {
-  to {
-    background-position: 100% 0;
-  }
-}
-
-/* A light that travels round the border of a panel. */
-.u-conic::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1.5px;
-  background: conic-gradient(
-    from var(--ang),
-    transparent 0 55%,
-    #5eead4 72%,
-    #c084fc 84%,
-    transparent 96%
-  );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  animation: u-spin 6s linear infinite;
-  pointer-events: none;
-}
-@keyframes u-spin {
-  to {
-    --ang: 360deg;
-  }
-}
-
-/* Live dot with an expanding halo. */
-.u-live {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 999px;
-  background: #22c55e;
-  flex: none;
-  animation: u-live 2s infinite;
-}
-@keyframes u-live {
-  0% {
-    box-shadow: 0 0 0 0 rgb(34 197 94 / 0.7);
-  }
-  70% {
-    box-shadow: 0 0 0 9px rgb(34 197 94 / 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgb(34 197 94 / 0);
-  }
-}
-
-/* Coloured icon chip. Set --tone on the element (a tone token). */
-.u-chip-ico {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 2.375rem;
-  height: 2.375rem;
-  border-radius: 0.75rem;
-  color: var(--tone, var(--c-accent));
-  background: color-mix(in srgb, var(--tone, var(--c-accent)) 15%, transparent);
-}
-
-/* Buttons. */
-.u-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  padding-inline: 1.15rem;
-  border-radius: 0.8rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  white-space: nowrap;
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    color 0.2s ease,
-    box-shadow 0.3s ease,
-    transform 0.2s var(--ease-out);
-}
-.u-btn:active {
-  transform: scale(0.97);
-}
-.u-btn-light {
-  background: #fff;
-  color: #0f172a;
-  box-shadow: 0 14px 44px rgb(0 0 0 / 0.35);
-}
-.u-btn-light:hover {
-  box-shadow:
-    0 0 0 4px rgb(167 139 250 / 0.45),
-    0 14px 44px rgb(0 0 0 / 0.35);
-}
-.u-btn-glass {
-  color: #fff;
-  background: rgb(255 255 255 / 0.08);
-  border: 1px solid rgb(255 255 255 / 0.22);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-}
-.u-btn-glass:hover {
-  background: rgb(255 255 255 / 0.18);
-}
-.u-btn-accent {
-  background: var(--c-accent);
-  color: var(--c-on-accent);
-}
-.u-btn-accent:hover {
-  box-shadow: 0 10px 26px -10px color-mix(in srgb, var(--c-accent) 80%, transparent);
-}
-.u-btn-soft {
-  background: var(--c-surface);
-  border: 1px solid var(--c-line);
-  color: var(--c-ink);
-}
-.u-btn-soft:hover {
-  background: var(--c-raised);
-  border-color: color-mix(in srgb, var(--c-accent) 50%, var(--c-line));
-}
-
-/* Segmented control: a raised track with the active option lifted out. */
-.u-seg {
-  display: inline-flex;
-  gap: 0.25rem;
-  padding: 0.25rem;
-  border-radius: 0.85rem;
-  background: var(--c-raised);
-  border: 1px solid var(--c-line);
-}
-.u-seg > button {
-  border-radius: 0.6rem;
-  padding: 0.45rem 0.9rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--c-ink-dim);
-  transition:
-    background-color 0.25s ease,
-    color 0.25s ease,
-    box-shadow 0.25s ease;
-}
-.u-seg > button:hover {
-  color: var(--c-ink);
-}
-.u-seg > button[aria-pressed="true"],
-.u-seg > button[aria-selected="true"] {
-  background: var(--c-surface);
-  color: var(--c-ink);
-  box-shadow: 0 1px 4px rgb(0 0 0 / 0.16);
-}
-
-/* Odometer digit for the hero clock. */
-.u-roll {
-  display: inline-block;
-  height: 1em;
-  overflow: hidden;
-  line-height: 1;
-}
-.u-roll-strip {
-  display: flex;
-  flex-direction: column;
-}
-.u-roll-strip.is-moving {
-  transition: transform 0.6s cubic-bezier(0.2, 1.3, 0.4, 1);
-}
-.u-roll-strip > span {
-  display: block;
-  height: 1em;
-  width: 0.62em;
-  text-align: center;
-}
-.u-blink {
-  animation: u-blink 1s ease-in-out infinite alternate;
-}
-@keyframes u-blink {
-  to {
-    opacity: 0.25;
-  }
-}
-
-/* Highlights ticker along the foot of the hero. */
-.u-ticker {
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
-}
-.u-ticker-track {
-  display: flex;
-  width: max-content;
-  animation: u-marquee 70s linear infinite;
-}
-.u-ticker:hover .u-ticker-track {
-  animation-play-state: paused;
-}
-
-/* Chart primitives: bars that grow, lines that draw. */
-@keyframes u-growx {
-  from {
-    transform: scaleX(0);
-  }
-}
-.u-bar {
-  transform-origin: left;
-  animation: u-growx 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  animation-delay: calc(var(--i, 0) * 40ms);
-}
-.u-reveal:not(.is-in) .u-bar {
-  animation-play-state: paused;
-}
-
-/* Back-to-top button. */
-.u-fab {
-  position: fixed;
-  right: 1.125rem;
-  bottom: max(1.125rem, env(safe-area-inset-bottom));
-  z-index: 40;
-  display: grid;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  border-radius: 999px;
-  border: 1px solid var(--c-line);
-  background: var(--c-surface);
-  color: var(--c-ink);
-  box-shadow: 0 10px 28px rgb(0 0 0 / 0.22);
-  opacity: 0;
-  transform: translateY(20px) scale(0.9);
-  pointer-events: none;
-  transition:
-    opacity 0.3s ease,
-    transform 0.3s var(--ease-out);
-}
-.u-fab.is-shown {
-  opacity: 1;
-  transform: none;
-  pointer-events: auto;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .u-grad,
-  .u-conic::before,
-  .u-ticker-track,
-  .u-live {
-    animation: none !important;
-  }
-  .u-ticker {
-    overflow-x: auto;
-  }
+    linear-gradient(90deg, rgb(6 9 18 / 0.8) 0%, rgb(6 9 18 / 0.45) 55%, rgb(6 9 18 / 0.15) 100%),
+    linear-gradient(0deg, rgb(6 9 18 / 0.9) 0%, transparent 35%);
 }
 }
 
@@ -1101,27 +497,87 @@ html:has(.u-palette[open]) {
 }
 
 
-/* Background switcher dots: the chosen scene's dot stretches into a bar. */
-.u-bgdot {
-  display: grid;
-  place-items: center;
-  width: 1.5rem;
-  height: 1.5rem;
+
+/* ─────────────────────────────────────────────────────────────
+   Page primitives: the reading column, text links, lists.
+   ───────────────────────────────────────────────────────────── */
+
+/* One column for the whole page, header and footer included. */
+.u-col {
+  width: 100%;
+  max-width: 54rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
 }
-.u-bgdot::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.4);
+@media (min-width: 768px) {
+  .u-col {
+    padding-inline: 2rem;
+  }
+}
+
+/* Text link: a thin underline that thickens and takes the accent on hover. */
+.u-a {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
   transition:
-    width 0.35s var(--ease-expo),
-    background-color 0.35s ease;
+    color 0.15s ease,
+    text-decoration-color 0.15s ease;
 }
-.u-bgdot:hover::before {
-  background: rgb(255 255 255 / 0.75);
+.u-a:hover {
+  color: var(--c-accent);
+  text-decoration-color: currentColor;
 }
-.u-bgdot[aria-pressed="true"]::before {
-  width: 22px;
+
+/* Bulleted list with short dashes, set in the body text style. */
+.u-list {
+  display: grid;
+  gap: 0.6rem;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--c-ink-dim);
+}
+.u-list > li {
+  position: relative;
+  padding-left: 1.1rem;
+}
+.u-list > li::before {
+  content: "–";
+  position: absolute;
+  left: 0;
+  color: var(--c-ink-faint);
+}
+
+/* A skill that filters the projects: dotted underline, solid when chosen. */
+.u-skill {
+  color: var(--c-ink);
+  text-decoration: underline dotted;
+  text-decoration-color: var(--c-ink-faint);
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+.u-skill:hover,
+.u-skill.is-on {
+  color: var(--c-accent);
+  text-decoration-style: solid;
+  text-decoration-color: currentColor;
+}
+
+/* Plain dropdown on the dark hero. */
+.u-select {
+  appearance: none;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 0.375rem;
+  background: rgb(6 9 18 / 0.6)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23fff' stroke-opacity='.7' stroke-width='1.4'/%3E%3C/svg%3E")
+    no-repeat right 0.55rem center;
+  color: #fff;
+  font: inherit;
+  padding: 0.25rem 1.7rem 0.25rem 0.55rem;
+  cursor: pointer;
+}
+.u-select option {
+  color: #0b0f17;
   background: #fff;
 }
