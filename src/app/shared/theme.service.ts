@@ -118,7 +118,7 @@ export class ThemeService {
   }
 
   private readInitial(): Theme {
-    if (!this.isBrowser) return 'dark';
+    if (!this.isBrowser) return 'light';
 
     const fromDom = document.documentElement.getAttribute('data-theme');
     if (THEMES.includes(fromDom as Theme)) return fromDom as Theme;
@@ -130,8 +130,6 @@ export class ThemeService {
       /* ignore */
     }
 
-    return window.matchMedia('(prefers-color-scheme: light)').matches
-      ? 'light'
-      : 'dark';
+    return 'light';
   }
 }

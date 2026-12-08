@@ -7,6 +7,7 @@ import { isPlatformBrowser } from '@angular/common';
    ───────────────────────────────────────────────────────────── */
 
 export type BgKind =
+  | 'none'
   | 'network'
   | 'starfield'
   | 'rain'
@@ -21,6 +22,7 @@ export type BgKind =
   | 'dots';
 
 export const BACKGROUNDS: ReadonlyArray<{ id: BgKind; label: string; hint: string }> = [
+  { id: 'none', label: 'Off', hint: 'Plain page, no animation' },
   { id: 'network', label: 'Network', hint: 'Services linking up, events in flight' },
   { id: 'starfield', label: 'Warp', hint: 'Flying through a starfield' },
   { id: 'rain', label: 'Code rain', hint: 'Falling glyphs' },
@@ -62,14 +64,14 @@ export class BackgroundService {
   }
 
   private readInitial(): BgKind {
-    if (!this.isBrowser) return 'network';
+    if (!this.isBrowser) return 'none';
     try {
       const stored = localStorage.getItem(STORAGE_KEY) as BgKind | null;
       if (stored && KINDS.includes(stored)) return stored;
     } catch {
       /* ignore */
     }
-    return 'network';
+    return 'none';
   }
 }
 
@@ -88,6 +90,7 @@ interface Scene {
 }
 
 const SCENES: Record<BgKind, () => Scene> = {
+  none: () => ({ init() {}, draw() {} }),
   network,
   starfield,
   rain,
@@ -153,7 +156,7 @@ export function startBackground(
     frame = requestAnimationFrame(loop);
   };
   const start = () => {
-    if (!still && !frame && onScreen && !document.hidden) frame = requestAnimationFrame(loop);
+    if (kind !== 'none' && !still && !frame && onScreen && !document.hidden) frame = requestAnimationFrame(loop);
   };
   const stop = () => {
     cancelAnimationFrame(frame);
@@ -204,9 +207,11 @@ export function startBackground(
       canvas.style.opacity = '0';
       swap = setTimeout(
         () => {
+          if (next === 'none') stop();
           scene = SCENES[next]();
           prime();
           canvas.style.opacity = '1';
+          start();
         },
         still ? 0 : 260,
       );

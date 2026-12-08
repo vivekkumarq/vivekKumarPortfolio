@@ -37,9 +37,9 @@ export const FONT_OPTIONS: ReadonlyArray<{
 }> = [
   {
     id: 'sans',
-    label: 'Modern Sans',
-    family: 'Inter + Fraunces',
-    stack: '"Inter", ui-sans-serif, system-ui, sans-serif',
+    label: 'Figtree',
+    family: 'Figtree',
+    stack: '"Figtree", ui-sans-serif, system-ui, sans-serif',
   },
   {
     id: 'grotesk',

@@ -10,7 +10,7 @@
    without it. See `EXPERIENCE` below.
    ──────────────────────────────────────────────────────────────── */
 
-import type { IconName } from "../shared/icon.component";
+type IconName = string;
 
 /* ──────────────── EXPERIENCE CLOCK ──────────────── */
 

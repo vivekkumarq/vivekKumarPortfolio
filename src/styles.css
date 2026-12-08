@@ -1,583 +1,221 @@
-@import "tailwindcss";
+/* Design F: the "service map". One transit-map idea runs through the page:
+   coloured lines, round stations, thick black rules. Six themes and six
+   type styles remap the variables below; data-theme and data-font are set
+   on <html> before first paint by the script in index.html. */
 
-/* ─────────────────────────────────────────────────────────────
-   Design tokens.
-   Dark is the default. Light is opt-in via [data-theme="light"]
-   on <html>, set before first paint by the bootstrap script in
-   index.html so the theme never flashes.
-   ───────────────────────────────────────────────────────────── */
-
-@theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
-  --font-num: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+:root,
+[data-theme="light"] {
+  --bg: #ffffff;
+  --ink: #0e1116;
+  --dim: #3a3f48;
+  --faint: #5a606b;
+  --panel: #f4f5f7;
+  --rule: #dfe2e7;
+  --accent: #0a5cff;
+  --on-accent: #ffffff;
+  color-scheme: light;
 }
-
-/* inline: utilities reference the tokens themselves rather than a value
-   resolved once on :root, so token overrides on a subtree take effect. */
-@theme inline {
-  --color-ink: var(--c-ink);
-  --color-ink-dim: var(--c-ink-dim);
-  --color-ink-faint: var(--c-ink-faint);
-  --color-canvas: var(--c-canvas);
-  --color-surface: var(--c-surface);
-  --color-raised: var(--c-raised);
-  --color-line: var(--c-line);
-  --color-line-soft: var(--c-line-soft);
-  --color-accent: var(--c-accent);
-  --color-accent-dim: var(--c-accent-dim);
-  --color-gold: var(--c-gold);
-  --color-on-accent: var(--c-on-accent);
-
-  /* Tones for icon chips, chart bars and badges. Each theme sets its own
-     values so a tone stays readable on that theme's surfaces. */
-  --color-teal: var(--t-teal);
-  --color-violet: var(--t-violet);
-  --color-pink: var(--t-pink);
-  --color-amber: var(--t-amber);
-  --color-green: var(--t-green);
-  --color-blue: var(--t-blue);
+[data-theme="sand"] {
+  --bg: #f7f3ec;
+  --ink: #211c16;
+  --dim: #5f5749;
+  --faint: #7a7162;
+  --panel: #efe8dc;
+  --rule: #ddd3c3;
+  --accent: #9a5b2c;
+  --on-accent: #ffffff;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #0b0f17;
+  --ink: #e5e9f0;
+  --dim: #a3adbd;
+  --faint: #8590a2;
+  --panel: #141a26;
+  --rule: #263042;
+  --accent: #60a5fa;
+  --on-accent: #0b0f17;
+  color-scheme: dark;
+}
+[data-theme="ocean"] {
+  --bg: #080d14;
+  --ink: #e6edf5;
+  --dim: #93a5b8;
+  --faint: #7a8da1;
+  --panel: #0f1823;
+  --rule: #1f2e40;
+  --accent: #4cc4f0;
+  --on-accent: #080d14;
+  color-scheme: dark;
+}
+[data-theme="ember"] {
+  --bg: #100c0a;
+  --ink: #f2ebe4;
+  --dim: #b3a396;
+  --faint: #978a7e;
+  --panel: #1a1411;
+  --rule: #30261f;
+  --accent: #f0a35e;
+  --on-accent: #100c0a;
+  color-scheme: dark;
+}
+[data-theme="violet"] {
+  --bg: #0b0a11;
+  --ink: #ece9f7;
+  --dim: #a49cc0;
+  --faint: #8b83a8;
+  --panel: #15131f;
+  --rule: #29253b;
+  --accent: #a78bfa;
+  --on-accent: #0b0a11;
+  color-scheme: dark;
 }
 
 :root {
-  --c-canvas: #0b0f17;
-  --c-surface: #121826;
-  --c-raised: #161d2d;
-  --c-line: #232b3b;
-  --c-line-soft: #1b2334;
-  --c-ink: #e5e9f0;
-  --c-ink-dim: #a3adbd;
-  --c-ink-faint: #7a8496;
-  --c-accent: #60a5fa;
-  --c-accent-dim: #1e3a8a;
-  --c-on-accent: #0b1220;
-  --c-gold: #facc15;
-  --dot: rgba(255, 255, 255, 0.05);
-  --glow: rgba(96, 165, 250, 0.1);
-
-  --t-teal: #2dd4bf;
-  --t-violet: #a78bfa;
-  --t-pink: #f472b6;
-  --t-amber: #fbbf24;
-  --t-green: #4ade80;
-  --t-blue: #60a5fa;
-
-  --shadow: none;
-  --shadow-lift: 0 18px 40px -18px rgb(0 0 0 / 0.65);
-
-  /* Display face settings — see .u-display. Change these together when
-     swapping the family, and update the font link in index.html. */
-  --display-weight: 420;
-  --display-track: -0.015em;
-
-  color-scheme: dark;
-}
-
-[data-theme="light"] {
-  --c-canvas: #f4f5f8;
-  --c-surface: #ffffff;
-  --c-raised: #f8fafc;
-  --c-line: #e5e7eb;
-  --c-line-soft: #eef0f4;
-  --c-ink: #0f172a;
-  --c-ink-dim: #475569;
-  --c-ink-faint: #64748b;
-  --c-accent: #2563eb;
-  --c-accent-dim: #bfdbfe;
-  --c-gold: #b45309;
-  --dot: rgba(15, 23, 42, 0.06);
-  --glow: rgba(37, 99, 235, 0.07);
-  --c-on-accent: #ffffff;
-  --t-teal: #0d9488;
-  --t-violet: #7c3aed;
-  --t-pink: #db2777;
-  --t-amber: #d97706;
-  --t-green: #16a34a;
-  --t-blue: #2563eb;
-  --shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 6px 20px rgb(15 23 42 / 0.06);
-  --shadow-lift: 0 14px 32px -12px rgb(15 23 42 / 0.25);
-  color-scheme: light;
-}
-
-/* Additional palettes. Each redefines the same tokens, so every component
-   follows without knowing a theme exists. `:root` supplies the dark defaults,
-   which is why the dark variants only restate what actually differs. */
-
-[data-theme="ocean"] {
-  --c-canvas: #080d14;
-  --c-surface: #0d141e;
-  --c-raised: #121b27;
-  --c-line: #1e2c3d;
-  --c-line-soft: #16202c;
-  --c-ink: #e6edf5;
-  --c-ink-dim: #93a5b8;
-  --c-ink-faint: #64778a;
-  --c-accent: #4cc4f0;
-  --c-on-accent: #0b1220;
-  --c-accent-dim: #1d5f7d;
-  --c-gold: #d9a441;
-  --dot: rgba(120, 190, 255, 0.06);
-  --glow: rgba(76, 196, 240, 0.1);
-  color-scheme: dark;
-}
-
-[data-theme="ember"] {
-  --c-canvas: #100c0a;
-  --c-surface: #17120f;
-  --c-raised: #1e1814;
-  --c-line: #332921;
-  --c-line-soft: #241d18;
-  --c-ink: #f2ebe4;
-  --c-ink-dim: #b3a396;
-  --c-ink-faint: #82756a;
-  --c-accent: #f0a35e;
-  --c-on-accent: #0b1220;
-  --c-accent-dim: #7d4f26;
-  --c-gold: #e0b85c;
-  --dot: rgba(255, 190, 130, 0.055);
-  --glow: rgba(240, 163, 94, 0.1);
-  color-scheme: dark;
-}
-
-[data-theme="violet"] {
-  --c-canvas: #0b0a11;
-  --c-surface: #12101b;
-  --c-raised: #191624;
-  --c-line: #2a2440;
-  --c-line-soft: #1f1b2e;
-  --c-ink: #ece9f7;
-  --c-ink-dim: #a49cc0;
-  --c-ink-faint: #756d92;
-  --c-accent: #a78bfa;
-  --c-on-accent: #0b1220;
-  --c-accent-dim: #4c3a86;
-  --c-gold: #d9a441;
-  --dot: rgba(180, 160, 255, 0.06);
-  --glow: rgba(167, 139, 250, 0.11);
-  color-scheme: dark;
-}
-
-[data-theme="sand"] {
-  --c-canvas: #f7f3ec;
-  --c-surface: #fffdf9;
-  --c-raised: #efe9de;
-  --c-line: #ddd3c3;
-  --c-line-soft: #e9e2d6;
-  --c-ink: #211c16;
-  --c-ink-dim: #5f5749;
-  --c-ink-faint: #8d8474;
-  --c-accent: #9a5b2c;
-  --c-accent-dim: #d8b895;
-  --c-gold: #8a6a1c;
-  --dot: rgba(60, 40, 10, 0.06);
-  --glow: rgba(154, 91, 44, 0.08);
-  --c-on-accent: #fffdf9;
-  --t-teal: #0d9488;
-  --t-violet: #7c3aed;
-  --t-pink: #db2777;
-  --t-amber: #d97706;
-  --t-green: #16a34a;
-  --t-blue: #2563eb;
-  --shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 6px 20px rgb(15 23 42 / 0.06);
-  --shadow-lift: 0 14px 32px -12px rgb(15 23 42 / 0.25);
-  color-scheme: light;
-}
-
-/* ─────────────────────────────────────────────────────────────
-   Typography styles — data-font on <html>, set before first paint
-   by the bootstrap script in index.html and toggled at runtime by
-   TypographyService. Every option reuses a family the page already
-   loads, so switching costs no extra download.
-   ───────────────────────────────────────────────────────────── */
-
-[data-font="grotesk"] {
-  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --display-weight: 600;
+  --font: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font);
+  --display-weight: 800;
   --display-track: -0.03em;
 }
-
-[data-font="mono"] {
-  --font-sans: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-display: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --display-weight: 500;
-  --display-track: -0.02em;
-}
-
-[data-font="serif"] {
-  --font-sans: "Fraunces", Georgia, "Times New Roman", serif;
-  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
-  --display-weight: 500;
-  --display-track: -0.025em;
-}
-
-[data-font="rounded"] {
-  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Nunito", ui-sans-serif, system-ui, sans-serif;
+[data-font="grotesk"] {
+  --font: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --display-weight: 700;
-  --display-track: -0.02em;
 }
-
-/* Handwritten headings over a soft, legible body — Caveat carries the
-   display voice only; paragraphs in a script face would be unreadable. */
-[data-font="script"] {
-  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Caveat", "Segoe Script", cursive;
+[data-font="mono"] {
+  --font: "JetBrains Mono", ui-monospace, Menlo, monospace;
   --display-weight: 600;
+  --display-track: -0.04em;
+}
+[data-font="serif"] {
+  --font: "Fraunces", Georgia, serif;
+  --display-weight: 600;
+}
+[data-font="rounded"] {
+  --font: "Nunito", ui-sans-serif, system-ui, sans-serif;
+}
+[data-font="script"] {
+  --font: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Caveat", "Segoe Script", cursive;
+  --display-weight: 700;
   --display-track: 0em;
 }
 
-*,
-*::before,
-*::after {
-  border-color: var(--c-line);
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem;
-  /* Reserve the scrollbar's width, so locking scroll under the command
-     menu does not shift the page sideways. */
-  scrollbar-gutter: stable;
-  -webkit-text-size-adjust: 100%;
-}
-
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
 body {
   margin: 0;
-  background-color: var(--c-canvas);
-  color: var(--c-ink);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
-  transition:
-    background-color 0.35s ease,
-    color 0.35s ease;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 var(--font);
+  overflow-x: clip;
+  transition: background-color 0.3s, color 0.3s;
 }
+.vt body { transition: none; }
+a { color: inherit; }
+h1, h2 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-track); margin: 0; }
+ul, ol { list-style: none; margin: 0; padding: 0; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
-::selection {
-  background: var(--c-accent);
-  color: var(--c-canvas);
-}
+.skip { position: absolute; left: -999px; top: 8px; z-index: 10; padding: 10px 16px; background: var(--ink); color: var(--bg); border-radius: 8px; }
+.skip:focus { left: 16px; }
 
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-::-webkit-scrollbar-track {
-  background: var(--c-canvas);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--c-line);
-  border-radius: 999px;
-  border: 2px solid var(--c-canvas);
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--c-ink-faint);
-}
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 max(4vw, 16px); position: relative; }
 
-:focus-visible {
-  outline: 2px solid var(--c-accent);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-/* Text fields that already show focus through their caret and container
-   (command menu, terminal) — a ring around them only adds noise. */
-.u-bare:focus-visible {
-  outline: none;
-}
+/* Hero band. With a motion scene on (.lit) it turns into a dark stage. */
+.band { position: relative; isolation: isolate; padding-bottom: 32px; }
+.scene { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; opacity: 1; transition: opacity 0.3s; display: none; }
+.lit { background: #060912; --bg: #060912; --ink: #f3f5f8; --dim: #c3cad6; --faint: #9aa3b2; --rule: rgb(255 255 255 / 0.2); --panel: #0c1220; color: var(--ink); }
+.lit .scene { display: block; }
+.lit .map { background: color-mix(in srgb, var(--panel) 72%, transparent); backdrop-filter: blur(6px); border: 1px solid var(--rule); }
 
-/* ─────────────────────────────────────────────────────────────
-   Utilities shared across components
-   ───────────────────────────────────────────────────────────── */
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; padding: 22px 0 18px; border-bottom: 4px solid var(--ink); }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; text-decoration: none; white-space: nowrap; }
+.brand-dot { width: 26px; height: 26px; border-radius: 50%; background: #e6261f; color: #fff; display: grid; place-items: center; font-size: 13px; }
+.nav { display: flex; flex-wrap: wrap; gap: 6px 22px; font-weight: 600; font-size: 15px; }
+.nav a { text-decoration: none; }
+.nav a:hover { color: var(--accent); }
+.prefs { display: flex; flex-wrap: wrap; gap: 10px; margin-left: auto; }
+.prefs label { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--faint); }
+.prefs select { font: inherit; font-size: 14px; color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 6px 8px; cursor: pointer; }
 
-/* Numerals in stats, clocks and counters. */
-.u-num {
-  font-family: var(--font-num);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-}
+.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: center; padding: 56px 0 24px; }
+.status { margin: 0 0 18px; font-weight: 700; color: #00a05a; }
+.lit .status { color: #4ade80; }
+h1 { font-size: clamp(40px, 6vw, 72px); line-height: 1; }
+.lead { margin: 24px 0 0; font-size: 19px; line-height: 1.6; color: var(--dim); max-width: 34em; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.btn { text-decoration: none; font-weight: 700; padding: 12px 20px; border-radius: 12px; border: 2px solid var(--ink); white-space: nowrap; transition: transform 0.15s; }
+.btn:hover { transform: translateY(-2px); }
+.btn-solid { background: var(--ink); color: var(--bg); }
 
-/* Display face. Weight and tracking are tokens because different families
-   need different settings at hero size — a light serif and a 600-weight
-   grotesque cannot share one tracking value. */
-.u-display {
-  font-family: var(--font-display);
-  font-weight: var(--display-weight);
-  letter-spacing: var(--display-track);
-  line-height: 1.08;
-}
+.map { margin: 0; background: var(--panel); border-radius: 28px; padding: 18px; }
+.map svg { display: block; width: 100%; height: auto; }
+.stations { fill: var(--bg); stroke: var(--ink); }
+.map-labels { fill: var(--ink); paint-order: stroke; stroke: var(--panel); stroke-width: 6px; font-family: var(--font); }
+@media (prefers-reduced-motion: reduce) { .token { display: none; } html { scroll-behavior: auto; } }
 
-/* Keyboard key cap, used by the command menu and its hints. */
-.u-kbd {
-  display: inline-block;
-  min-width: 1.35rem;
-  padding: 0.05rem 0.35rem;
-  border: 1px solid var(--c-line);
-  border-bottom-width: 2px;
-  border-radius: 0.3rem;
-  background: var(--c-raised);
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  line-height: 1.1rem;
-  text-align: center;
-  color: var(--c-ink-faint);
-}
+.stops { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 40px; padding-top: 34px; }
+.stops::before { content: ""; position: absolute; left: 11px; right: 11px; top: 9px; height: 8px; border-radius: 4px; background: var(--ink); }
+.stops li { position: relative; display: flex; flex-direction: column; gap: 4px; }
+.stop-dot { position: absolute; top: -34px; width: 26px; height: 26px; border-radius: 50%; border: 6px solid var(--ink); background: var(--bg); }
+.stops b { font-size: 22px; font-weight: 800; }
+.stops span:last-child { color: var(--dim); font-size: 15px; line-height: 1.45; }
 
-/* Command menu — a native modal <dialog>, pinned near the top like a
-   launcher rather than dead centre. */
-.u-palette {
-  width: min(40rem, calc(100vw - 2rem));
-  max-width: none;
-  max-height: none;
-  margin: 12vh auto auto;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  overflow: visible;
-}
-.u-palette::backdrop {
-  background: color-mix(in srgb, var(--c-canvas) 55%, transparent);
-  backdrop-filter: blur(6px);
-}
-.u-palette[open] {
-  animation: u-pop 0.18s cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-@keyframes u-pop {
-  from {
-    opacity: 0;
-    transform: translateY(-10px) scale(0.985);
-  }
-}
-/* The modal does not stop the page behind it scrolling on its own. */
-html:has(.u-palette[open]) {
-  overflow: hidden;
-}
+.block { margin-top: 96px; }
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px; border-bottom: 4px solid var(--ink); padding-bottom: 14px; }
+h2 { font-size: clamp(34px, 4vw, 48px); line-height: 1.05; }
+.head span { font-weight: 600; color: var(--faint); }
 
-/* Theme switch — the new palette grows as a circle from the control that
-   was used (see ThemeService). Only the clip-path animates; the default
-   cross-fade is switched off, and .vt freezes colour transitions so the
-   snapshot is taken of final colours rather than mid-fade ones. */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-.vt,
-.vt * {
-  transition: none !important;
-}
+.rows { margin-top: 10px; }
+.row { display: grid; grid-template-columns: 22px minmax(0, 1.3fr) minmax(0, 2fr) auto; gap: 20px; align-items: center; padding: 18px 16px; border-radius: 16px; transition: background 0.2s; }
+.row:hover { background: var(--panel); }
+.dot { width: 22px; height: 22px; border-radius: 50%; border: 6px solid; background: var(--bg); }
+.row-name { font-weight: 800; font-size: 21px; letter-spacing: -0.02em; text-decoration: none; }
+.row-name:hover { color: var(--accent); }
+.row-text { color: var(--dim); font-size: 15px; line-height: 1.5; }
+.row-links { display: flex; align-items: center; gap: 14px; font-weight: 600; font-size: 14px; white-space: nowrap; }
+.row-links a:hover { color: var(--accent); }
+.chip { font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 6px; color: #fff; white-space: nowrap; text-transform: capitalize; }
+.chip-green { background: #00a05a; }
 
-/* Scroll-reveal, driven by the appReveal directive */
-.u-reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition:
-    opacity 0.65s cubic-bezier(0.22, 0.61, 0.36, 1),
-    transform 0.65s cubic-bezier(0.22, 0.61, 0.36, 1);
-  transition-delay: var(--reveal-delay, 0ms);
-  will-change: opacity, transform;
-}
-.u-reveal.is-in {
-  opacity: 1;
-  transform: none;
-}
+.split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 40px; }
+.side { margin: 14px 0 0; color: var(--dim); font-size: 17px; line-height: 1.55; }
+.big { margin: 0 0 16px; font-size: 19px; line-height: 1.6; }
+.big strong, .bullets strong { font-weight: 700; }
+.bullets { border-top: 4px solid var(--ink); }
+.bullets li { padding: 12px 0 12px 22px; border-bottom: 1px solid var(--rule); position: relative; color: var(--dim); }
+.bullets li::before { content: ""; position: absolute; left: 0; top: 21px; width: 10px; height: 10px; border-radius: 50%; border: 3px solid var(--accent); }
+.bullets strong { color: var(--ink); }
 
-/* ─────────────────────────────────────────────────────────────
-   Motion system. Two curves: --ease-out for small state changes,
-   --ease-expo (fast start, long settle) for anything that travels.
-   ───────────────────────────────────────────────────────────── */
+.ruled { border-top: 4px solid var(--ink); }
+.oss { display: grid; grid-template-columns: 220px minmax(0, 1fr) auto; gap: 20px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--rule); text-decoration: none; font-size: 15px; }
+.oss span:nth-child(2) { color: var(--dim); }
+.oss:hover b { color: var(--accent); }
 
-:root {
-  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
-  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
-}
+.facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 10px 24px; margin: 28px 0 0; padding-top: 18px; border-top: 4px solid var(--ink); font-size: 15px; }
+.facts dt { font-weight: 700; }
+.facts dd { margin: 0; color: var(--dim); }
+.facts a:hover { color: var(--accent); }
 
-.u-enter {
-  animation: u-enter 0.8s var(--ease-expo) var(--d, 0ms) both;
-}
-/* Animated collapse: the 0fr→1fr grid-row trick, used by the experience
-   section's short / full switch. Content height is unknown, so
-   max-height hacks would either clip or ease unevenly; grid tracks don't. */
-.u-collapse {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-.u-collapse.is-open {
-  grid-template-rows: 1fr;
-}
-.u-collapse > * {
-  min-height: 0;
-  overflow: hidden;
-}
+.cta { margin-top: 96px; background: var(--accent); color: var(--on-accent); border-radius: 28px; padding: clamp(28px, 5vw, 56px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
+.cta h2 { font-size: clamp(34px, 5vw, 56px); }
+.cta a { text-decoration: none; font-weight: 800; font-size: 18px; padding: 16px 24px; border-radius: 14px; background: var(--on-accent); color: var(--accent); overflow-wrap: anywhere; }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    /* Delays too, or a staggered element would sit invisible in its
-       starting state until its turn came. */
-    animation-delay: 0ms !important;
-    transition-duration: 0.001ms !important;
-    transition-delay: 0ms !important;
-  }
-  .u-reveal {
-    opacity: 1;
-    transform: none;
-  }
-}
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin: 32px 0 40px; font-size: 14px; color: var(--faint); }
 
-
-/* ─────────────────────────────────────────────────────────────
-   Dashboard design layer: the cinematic hero, glass, gradient type,
-   tone chips, buttons, the gallery and chart primitives.
-   ───────────────────────────────────────────────────────────── */
-
-/* In the components layer, so Tailwind utilities on the same element
-   (sizes, padding, white-space) override these defaults as intended. */
-@layer components {
-/* The hero is always dark, whatever the theme: the animations are drawn for it. */
-.u-hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background: #060912;
-  color: #fff;
+@media (max-width: 900px) {
+  .hero, .split { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .prefs { margin-left: 0; }
+  .row { grid-template-columns: 22px minmax(0, 1fr); }
+  .row-text, .row-links { grid-column: 2; }
+  .oss { grid-template-columns: minmax(0, 1fr) auto; }
+  .oss span:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
 }
-.u-hero-tint {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    linear-gradient(90deg, rgb(6 9 18 / 0.8) 0%, rgb(6 9 18 / 0.45) 55%, rgb(6 9 18 / 0.15) 100%),
-    linear-gradient(0deg, rgb(6 9 18 / 0.9) 0%, transparent 35%);
-}
-}
-
-/* Header over the hero: light-on-dark tokens for everything inside it. The
-   theme's real values are kept as --*-theme on :root, so the dropdown
-   menus and the mobile sheet (which sit on theme surfaces) get them back. */
-:root {
-  --c-ink-theme: var(--c-ink);
-  --c-ink-dim-theme: var(--c-ink-dim);
-  --c-ink-faint-theme: var(--c-ink-faint);
-  --c-line-theme: var(--c-line);
-  --c-line-soft-theme: var(--c-line-soft);
-  --c-raised-theme: var(--c-raised);
-  --c-accent-theme: var(--c-accent);
-}
-.u-on-hero {
-  --c-ink: #ffffff;
-  --c-ink-dim: rgb(255 255 255 / 0.78);
-  --c-ink-faint: rgb(255 255 255 / 0.58);
-  --c-line: rgb(255 255 255 / 0.2);
-  --c-line-soft: rgb(255 255 255 / 0.14);
-  --c-raised: rgb(255 255 255 / 0.1);
-  --c-accent: color-mix(in srgb, var(--c-accent-theme) 45%, #ffffff);
-}
-.u-on-hero [role="menu"],
-.u-on-hero #mobile-menu {
-  --c-ink: var(--c-ink-theme);
-  --c-ink-dim: var(--c-ink-dim-theme);
-  --c-ink-faint: var(--c-ink-faint-theme);
-  --c-line: var(--c-line-theme);
-  --c-line-soft: var(--c-line-soft-theme);
-  --c-raised: var(--c-raised-theme);
-  --c-accent: var(--c-accent-theme);
-}
-
-
-
-/* ─────────────────────────────────────────────────────────────
-   Page primitives: the reading column, text links, lists.
-   ───────────────────────────────────────────────────────────── */
-
-/* One column for the whole page, header and footer included. */
-.u-col {
-  width: 100%;
-  max-width: 54rem;
-  margin-inline: auto;
-  padding-inline: 1.25rem;
-}
-@media (min-width: 768px) {
-  .u-col {
-    padding-inline: 2rem;
-  }
-}
-
-/* Text link: a thin underline that thickens and takes the accent on hover. */
-.u-a {
-  text-decoration-line: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.22em;
-  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
-  transition:
-    color 0.15s ease,
-    text-decoration-color 0.15s ease;
-}
-.u-a:hover {
-  color: var(--c-accent);
-  text-decoration-color: currentColor;
-}
-
-/* Bulleted list with short dashes, set in the body text style. */
-.u-list {
-  display: grid;
-  gap: 0.6rem;
-  font-size: 1rem;
-  line-height: 1.65;
-  color: var(--c-ink-dim);
-}
-.u-list > li {
-  position: relative;
-  padding-left: 1.1rem;
-}
-.u-list > li::before {
-  content: "–";
-  position: absolute;
-  left: 0;
-  color: var(--c-ink-faint);
-}
-
-/* A skill that filters the projects: dotted underline, solid when chosen. */
-.u-skill {
-  color: var(--c-ink);
-  text-decoration: underline dotted;
-  text-decoration-color: var(--c-ink-faint);
-  text-underline-offset: 0.25em;
-  cursor: pointer;
-}
-.u-skill:hover,
-.u-skill.is-on {
-  color: var(--c-accent);
-  text-decoration-style: solid;
-  text-decoration-color: currentColor;
-}
-
-/* Plain dropdown on the dark hero. */
-.u-select {
-  appearance: none;
-  border: 1px solid rgb(255 255 255 / 0.25);
-  border-radius: 0.375rem;
-  background: rgb(6 9 18 / 0.6)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23fff' stroke-opacity='.7' stroke-width='1.4'/%3E%3C/svg%3E")
-    no-repeat right 0.55rem center;
-  color: #fff;
-  font: inherit;
-  padding: 0.25rem 1.7rem 0.25rem 0.55rem;
-  cursor: pointer;
-}
-.u-select option {
-  color: #0b0f17;
-  background: #fff;
+@media (max-width: 600px) {
+  .stops { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
+  .stops::before { display: none; }
+  .stop-dot { position: static; width: 18px; height: 18px; border-width: 5px; }
+  .block { margin-top: 64px; }
+  .facts { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .facts dd { margin-bottom: 10px; }
 }
