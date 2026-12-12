@@ -81,49 +81,6 @@ const LINES = ['#e6261f', '#0a5cff', '#00a05a', '#ffb400', '#6b7280', '#d94c8a']
               <a [href]="p.linkedin" target="_blank" rel="noopener" class="btn">LinkedIn ↗</a>
             </div>
           </div>
-
-          <figure class="map">
-            <svg viewBox="0 0 640 470" role="img"
-              aria-label="A request travelling from the client through a gateway, GraphQL and Kafka to PostgreSQL">
-              <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="14">
-                <path d="M40 80 H220 L300 160 H600" stroke="#e6261f" />
-                <path d="M300 160 V300 L380 380 H600" stroke="#0a5cff" />
-                <path d="M300 300 H140 L60 380" stroke="#ffb400" />
-                <path d="M440 160 V300 H600" stroke="#00a05a" />
-              </g>
-              <g class="stations" stroke-width="5">
-                <circle cx="40" cy="80" r="13" /><circle cx="220" cy="80" r="13" />
-                <rect x="282" y="142" width="36" height="36" rx="18" />
-                <circle cx="440" cy="160" r="13" /><circle cx="600" cy="160" r="13" />
-                <rect x="282" y="282" width="36" height="36" rx="18" />
-                <circle cx="140" cy="300" r="13" /><circle cx="60" cy="380" r="13" />
-                <circle cx="440" cy="300" r="13" /><circle cx="600" cy="300" r="13" />
-                <circle cx="600" cy="380" r="13" />
-              </g>
-              <g class="map-labels" font-size="17" font-weight="700">
-                <text x="40" y="52" text-anchor="middle">Client</text>
-                <text x="220" y="52" text-anchor="middle">Gateway</text>
-                <text x="326" y="134">GraphQL</text>
-                <text x="440" y="134" text-anchor="middle">REST</text>
-                <text x="624" y="134" text-anchor="end">Dashboards</text>
-                <text x="330" y="330">Kafka</text>
-                <text x="140" y="276" text-anchor="middle">Consumers</text>
-                <text x="80" y="412">Kubernetes</text>
-                <text x="456" y="290">Orders</text>
-                <text x="624" y="276" text-anchor="end">Billing</text>
-                <text x="624" y="414" text-anchor="end">PostgreSQL</text>
-              </g>
-              <g font-size="13" font-weight="700" fill="#fff">
-                <rect x="30" y="430" width="90" height="26" rx="6" fill="#e6261f" /><text x="75" y="448" text-anchor="middle">Request</text>
-                <rect x="130" y="430" width="90" height="26" rx="6" fill="#0a5cff" /><text x="175" y="448" text-anchor="middle">Events</text>
-                <rect x="230" y="430" width="90" height="26" rx="6" fill="#ffb400" /><text x="275" y="448" text-anchor="middle">Platform</text>
-                <rect x="330" y="430" width="90" height="26" rx="6" fill="#00a05a" /><text x="375" y="448" text-anchor="middle">Services</text>
-              </g>
-              <circle class="token" r="9" fill="#e6261f" stroke="#fff" stroke-width="4">
-                <animateMotion dur="5s" repeatCount="indefinite" path="M40 80 H220 L300 160 H600" />
-              </circle>
-            </svg>
-          </figure>
         </section>
       </div>
     </div>
